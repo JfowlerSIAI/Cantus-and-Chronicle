@@ -15,15 +15,15 @@
     </header>
 
     <section class="chant-head">
-      <h2 class="chant-title" id="chant-title"></h2>
+      <h2 class="chant-title" id="chant-title" lang="la"></h2>
       <p class="chant-mode" id="chant-mode"></p>
     </section>
 
     <section class="score-card">
-      <div id="score" class="score" aria-label="Square-note notation for the chant"></div>
+      <div id="score" class="score" role="img" aria-label="Square-note notation for the chant"></div>
       <div class="score-tools">
         <button type="button" id="play-btn" class="ghost">&#9654; Hear it</button>
-        <span id="play-note" class="play-note"></span>
+        <span id="play-note" class="play-note" role="status"></span>
         <label class="tempo-control" for="tempo-slider">
           Tempo
           <input type="range" id="tempo-slider" min="80" max="260" step="5" aria-label="Playback tempo in beats per minute" />
@@ -47,14 +47,14 @@
     </section>
 
     <section class="chant-text" aria-label="The chant text">
-      <p class="chant-latin" id="chant-latin"></p>
+      <p class="chant-latin" id="chant-latin" lang="la"></p>
       <p class="chant-translation" id="chant-translation"></p>
       <div class="verse-block" id="verse-block" hidden>
         <p class="verse-label">&#8479; Psalm verse</p>
-        <p class="chant-latin" id="verse-latin"></p>
+        <p class="chant-latin" id="verse-latin" lang="la"></p>
         <p class="chant-translation" id="verse-translation"></p>
-        <p class="verse-label" id="gloria-patri-label" hidden>Gl&oacute;ria Patri</p>
-        <p class="chant-latin" id="gloria-patri-latin" hidden></p>
+        <p class="verse-label" id="gloria-patri-label" lang="la" hidden>Gl&oacute;ria Patri</p>
+        <p class="chant-latin" id="gloria-patri-latin" lang="la" hidden></p>
         <p class="chant-translation" id="gloria-patri-translation" hidden></p>
       </div>
     </section>

@@ -161,7 +161,7 @@ function renderUsages(entry) {
   const usages = indexed && Array.isArray(indexed.usages) ? indexed.usages : [];
   if (usages.length === 0) return;
 
-  const heading = document.createElement("p");
+  const heading = document.createElement("h3");
   heading.className = "usages-heading";
   heading.textContent = "Used in the liturgy on:";
   usagesEl.appendChild(heading);
@@ -235,7 +235,7 @@ function renderRelated(entry) {
   const groups = relatedByUsage(entry);
   if (groups.length === 0) return;
 
-  const heading = document.createElement("p");
+  const heading = document.createElement("h3");
   heading.className = "usages-heading";
   heading.textContent = "Other chants on this feast:";
   relatedEl.appendChild(heading);
@@ -260,7 +260,14 @@ function renderRelated(entry) {
       } else {
         chip.addEventListener("click", function () { loadChant(r.id); });
       }
-      chip.textContent = capitalize(r.part) + (r.title ? " – " + r.title : "");
+      chip.textContent = capitalize(r.part) + (r.title ? " – " : "");
+      if (r.title) {
+        // Chant titles are Latin incipits; mark them so screen readers switch voice.
+        const title = document.createElement("span");
+        title.lang = "la";
+        title.textContent = r.title;
+        chip.appendChild(title);
+      }
       row.appendChild(chip);
     });
 
@@ -306,6 +313,9 @@ function onPlaybackStatus(text) {
 
 // renderChantInto's onReady: hand the freshly rendered score to the engine.
 function prepareAudio(score, svg) {
+  // #score is role="img" with a label; the full Latin and English text follow it,
+  // so keep the SVG's syllable fragments out of the accessibility tree.
+  if (svg) svg.setAttribute("aria-hidden", "true");
   const playable = window.ChantPlayback.load(score, svg, onPlaybackStatus, null);
   playBtn.textContent = PLAY_LABEL;
   playBtn.disabled = !playable;
