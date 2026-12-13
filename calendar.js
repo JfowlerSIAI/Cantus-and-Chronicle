@@ -390,7 +390,7 @@
       var lentWeek = 1 + daysBetween(addDays(A.ashWednesday, 4), ls) / 7; // Lent I = first Sun
       var isPalm = sameDay(ls, A.palmSunday);
       var lentKey = isPalm ? "palm" : lentWeek === 4 ? "laetare" : "lent-" + lentWeek;
-      var color2 = lentWeek === 4 ? "rose" : "violet";
+      var color2 = isPalm && isSun ? "red" : lentWeek === 4 ? "rose" : "violet";
       var title = isPalm ? "Palm Sunday of the Passion of the Lord"
         : ferialTitle(lentWeek, "of Lent", date);
       // cycle letter lets resolveKey pick the Scrutiny-Mass -b/-c variants
@@ -472,6 +472,14 @@
     // Fixed feasts of the Lord and the saints outrank the green Ordinary-Time
     // Sunday they fall on, as well as every OT weekday.
     var otFeast = fixedFeast(date);
+    // The 2018 decree places this memorial on Pentecost Monday. It takes
+    // precedence over other memorials, while a feast or solemnity still wins.
+    if (Y >= 2018 && sameDay(date, addDays(A.pentecost, 1)) &&
+        (!otFeast || /Memorial$/.test(otFeast.rank))) {
+      return feast({ key: "mary-mother-of-the-church", rank: "Memorial",
+        title: "The Blessed Virgin Mary, Mother of the Church",
+        link: "https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/mother-of-the-church" }, "ordinary");
+    }
     if (otFeast) return feast(otFeast, "ordinary");
     // Unlike the fixed feasts above, a real Optional Memorial never outranks an
     // Ordinary-Time Sunday — gate this one on `!isSun`.
