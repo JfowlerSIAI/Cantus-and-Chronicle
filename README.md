@@ -40,6 +40,12 @@ an MIT-licensed open-source library; its license notice is included in
 [`vendor/exsurge.LICENSE`](vendor/exsurge.LICENSE). This project is released under the
 [MIT License](LICENSE).
 
+## Calendar tests
+
+Run `node tests/model-tests.cjs` from the repository root to check date resolution
+in `calendar.js` and `calendar-1962.js` against published dates. The tests use only
+Node.js built-ins.
+
 ## Found a mistake?
 
 Corrections are welcome: a wrong note, Latin typo, translation that misses, or an
