@@ -104,6 +104,34 @@ checkDay('1962', '2024-09-29', { dayKey: 'archangels', color: 'white', isSunday:
 // All Souls replaces a Sunday in the modern calendar.
 checkDay('modern', '2025-11-02', { dayKey: 'requiem', color: 'violet' });
 
+// The modern calendar uses red on Palm Sunday and keeps Mary, Mother of the Church
+// on Pentecost Monday (2018 decree), ahead of the optional memorials that day.
+for (const date of ['2024-03-24', '2025-04-13', '2026-03-29']) {
+  checkDay('modern', date, { dayKey: 'palm', color: 'red' });
+}
+for (const date of ['2024-05-20', '2025-06-09', '2026-05-25']) {
+  checkDay('modern', date, { dayKey: 'mary-mother-of-the-church', color: 'white' });
+}
+
+// 1962 (GCatholic): a class I or class II feast of the Lord takes a Sunday of class II,
+// and the Immaculate Conception also takes the Advent Sunday it meets.
+checkDay('1962', '2025-02-02', { dayKey: 'candlemas', color: 'white', isSunday: true });
+checkDay('1962', '2024-12-08', { dayKey: 'immaculate-conception', color: 'white', isSunday: true });
+
+// 1962 transfers (GCatholic): the Annunciation leaves Holy Week for the Monday after
+// Low Sunday, and All Souls leaves a Sunday for the Monday.
+checkDay('1962', '2024-03-25', { dayKey: null, sundayKey: 'palm', color: 'violet' });
+checkDay('1962', '2024-04-08', { dayKey: 'annunciation', color: 'white' });
+checkDay('1962', '2025-11-02', { dayKey: 'pent-21', color: 'green', isSunday: true });
+checkDay('1962', '2025-11-03', { dayKey: 'requiem', color: 'violet' });
+
+// 1962 Pentecost (GCatholic): the Vigil and the octave days are red class I days that
+// no saint's feast displaces, and they keep the Pentecost season.
+checkDay('1962', '2026-05-23', { dayKey: null, season: 'easter', color: 'red' });
+for (const date of ['2025-06-09', '2025-06-10', '2026-05-25', '2026-05-26', '2026-05-30']) {
+  checkDay('1962', date, { dayKey: null, sundayKey: 'spiritus-domini', season: 'easter', color: 'red' });
+}
+
 for (const calendar of Object.keys(calendars)) {
   checkDay(calendar, '2026-04-05', { dayKey: 'resurrexi' }, new Date(2026, 3, 5, 0, 15));
   checkDay(calendar, '2025-11-30', { dayKey: 'ad-te-levavi' }, new Date(2025, 10, 30, 23, 45));
