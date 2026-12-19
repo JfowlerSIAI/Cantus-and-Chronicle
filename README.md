@@ -46,6 +46,12 @@ Run `node tests/model-tests.cjs` from the repository root to check date resoluti
 in `calendar.js` and `calendar-1962.js` against published dates. The tests use only
 Node.js built-ins.
 
+## Playback tests
+
+Run `node tests/playback-tests.cjs` from the repository root to check chant timing,
+highlighting and playback controls with a simulated audio clock. The tests use only
+Node.js built-ins and need no browser or audio device.
+
 ## Found a mistake?
 
 Corrections are welcome: a wrong note, Latin typo, translation that misses, or an
