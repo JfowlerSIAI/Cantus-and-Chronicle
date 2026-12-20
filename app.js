@@ -258,7 +258,12 @@ function renderRelated(entry) {
       if (!chantsById.has(r.id)) {
         chip.disabled = true;
       } else {
-        chip.addEventListener("click", function () { loadChant(r.id); });
+        chip.addEventListener("click", function () {
+          loadChant(r.id);
+          // The chips are rebuilt, so the pressed one is gone: move focus to the
+          // new chant's title rather than letting it fall back to <body>.
+          titleEl.focus();
+        });
       }
       chip.textContent = capitalize(r.part) + (r.title ? " – " : "");
       if (r.title) {

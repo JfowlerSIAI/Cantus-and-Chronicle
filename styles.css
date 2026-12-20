@@ -7,6 +7,7 @@
   --parchment: #fbf6ea;
   --ink: #1c1a17;
   --cream-edge: #e4d8bd;
+  --page-rule: #8a6414;   /* controls on parchment: 4.98:1 */
   --text: #efe6f3;
   /* Follow-along highlight colour (Chant of the Day sets this per season; here it
      is a fixed warm gold since the explorer isn't tied to a liturgical day). */
@@ -140,7 +141,7 @@ body {
   color: #6b5d44;
 }
 .tempo-control input[type="range"] {
-  accent-color: var(--gold);
+  accent-color: var(--page-rule);
   width: 110px;
 }
 .tempo-control #tempo-value { min-width: 4.5em; }
@@ -151,7 +152,7 @@ body {
   gap: 7px;
 }
 .verse-toggle-control input[type="checkbox"] {
-  accent-color: var(--gold);
+  accent-color: var(--page-rule);
   width: 15px;
   height: 15px;
 }
