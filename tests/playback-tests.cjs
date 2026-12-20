@@ -198,14 +198,13 @@ test('a shared glyph falls back to highlighting the whole syllable', () => {
   assert.equal(shared.classList.contains('chant-active'), false);
 });
 
-// pause() promises to resume the same note. Keep these reproductions executable
-// while the scheduler still advances the cursor at the start of each step.
+// pause() promises to resume the same note or rest.
 for (const [label, elapsed, expected] of [
   ['first note', 200, [440]],
   ['silent bar', 1700, []],
   ['final note', 2300, [220]],
 ]) {
-  test(`resume preserves the ${label}`, { todo: 'Resume skips the paused step' }, () => {
+  test(`resume preserves the ${label}`, () => {
     const { p } = phrase();
     p.api.play();
     p.advance(elapsed);
