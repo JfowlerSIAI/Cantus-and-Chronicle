@@ -17,6 +17,10 @@ const modeEl = document.getElementById("chant-mode");
 const latinEl = document.getElementById("chant-latin");
 const translationEl = document.getElementById("chant-translation");
 const usagesEl = document.getElementById("chant-usages");
+const compareSection = document.getElementById("chant-compare");
+const compareDate = document.getElementById("compare-date");
+const compareStatus = document.getElementById("compare-status");
+const compareRows = document.getElementById("compare-rows");
 const relatedEl = document.getElementById("chant-related");
 const commentarySection = document.getElementById("chant-commentary-section");
 const commentaryText = document.getElementById("chant-commentary-text");
@@ -198,6 +202,101 @@ function renderUsages(entry) {
   usagesEl.appendChild(list);
 }
 
+/* ---- Compare calendars -----------------------------------------------------
+   For Introits only: what each calendar assigns to one civil date, from the two
+   date resolvers and their Introit tables. Changing the date touches nothing
+   outside this section; only a chant link loads a chant. The date lives in the
+   input, so it survives chant links and Back. */
+
+const COMPARE_CALENDARS = [
+  { label: "Modern", badge: "usage-badge-modern", resolve: window.RESOLVE_DAY_MODERN, introits: window.INTROITS || {} },
+  { label: "1962", badge: "usage-badge-1962", resolve: window.RESOLVE_DAY_1962, introits: window.INTROITS_1962 || {} }
+];
+
+const INTROIT_IDS = new Set();
+[window.INTROITS, window.INTROITS_1962, window.COMMON_INTROITS].forEach(function (table) {
+  Object.keys(table || {}).forEach((key) => INTROIT_IDS.add(chantIdentity(table[key])));
+});
+
+// The Introit entered under the day's own key, or null. Some Sundays are entered
+// only by lectionary year (ot-3-a), so try that key first.
+function directIntroit(day, introits) {
+  if (!day.dayKey) return null;
+  const byYear = day.cycle && introits[day.dayKey + "-" + day.cycle.toLowerCase()];
+  return byYear || introits[day.dayKey] || null;
+}
+
+function localToday() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+}
+
+function setCompareStatus(text) {
+  // Leave unchanged text alone so screen readers don't repeat it.
+  if (compareStatus.textContent !== text) compareStatus.textContent = text;
+}
+
+function renderCompare() {
+  compareSection.hidden = !INTROIT_IDS.has(currentId);
+  compareRows.innerHTML = "";
+  const date = compareDate.value;
+  if (!date || !compareDate.validity.valid) {
+    setCompareStatus("Choose a date from 1970 to 2099.");
+    return;
+  }
+  setCompareStatus("Introits for " + new Date(date + "T12:00:00").toLocaleDateString("en-US",
+    { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+
+  COMPARE_CALENDARS.forEach(function (calendar) {
+    const day = calendar.resolve(date);
+    const introit = directIntroit(day, calendar.introits);
+    const li = document.createElement("li");
+    li.className = "usage-item";
+
+    const badge = document.createElement("span");
+    badge.className = "usage-badge " + calendar.badge;
+    badge.textContent = calendar.label;
+    li.appendChild(badge);
+
+    const dayTitle = document.createElement("span");
+    dayTitle.className = "usage-text";
+    dayTitle.textContent = day.title;
+    li.appendChild(dayTitle);
+
+    li.appendChild(compareIntroit(introit));
+    compareRows.appendChild(li);
+  });
+}
+
+function compareIntroit(introit) {
+  const id = introit && chantIdentity(introit);
+  const isLink = !!introit && id !== currentId && chantsById.has(id);
+  const el = document.createElement(isLink ? "button" : "span");
+  el.className = isLink ? "related-chip compare-introit" : "compare-introit";
+  if (!introit) {
+    el.textContent = "No direct Introit listed";
+    return el;
+  }
+  const title = document.createElement("span");
+  title.lang = "la";
+  title.textContent = introit.title;
+  el.appendChild(title);
+  if (id === currentId) {
+    const mark = document.createElement("strong");
+    mark.textContent = " (current chant)";
+    el.appendChild(mark);
+  }
+  if (isLink) {
+    el.type = "button";
+    el.addEventListener("click", function () {
+      loadChant(id);
+      titleEl.focus(); // the pressed link is rebuilt, as with the related-chant chips
+    });
+  }
+  return el;
+}
+
 /* ---- Cross-navigation ("Other chants on this feast") ---------------------
    For each of this chant's usages, find the other chants sung on that same
    feast (same calendar + feastKey, a different part) by scanning CHANT_INDEX.
@@ -353,6 +452,7 @@ function showChant(entry, random) {
   playNote.textContent = "";
   renderText(entry);
   renderUsages(entry);
+  renderCompare();
   renderRelated(entry);
   renderCommentary(entry);
   verseToggle.disabled = !entry.fullGabc;
@@ -506,6 +606,11 @@ applyTempo(readTempo());
 applyPitch(readPitch());
 applyVolume(readVolume());
 applyVerseToggle(readVerseToggle(), true);
+
+compareDate.value = localToday();
+compareDate.addEventListener("change", renderCompare);
+// The browser can restore an earlier date when a reader returns from another page.
+window.addEventListener("pageshow", renderCompare);
 
 playBtn.addEventListener("click", onPlayClick);
 randomBtn.addEventListener("click", pickRandom);

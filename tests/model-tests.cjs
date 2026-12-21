@@ -31,13 +31,12 @@ function checkDay(calendar, date, expected, input = date) {
 // 1962: https://gcatholic.org/calendar/2024/Extraordinary-en
 //       https://gcatholic.org/calendar/2025/Extraordinary-en
 //       https://gcatholic.org/calendar/2026/Extraordinary-en
-// The app uses Ascension Thursday in both modes.
+// Ascension and Epiphany differ by calendar and are checked separately below.
 const sharedDays = [
   // Chant key, season, color, Sunday, dates in 2024, 2025, and 2026
   ['misereris',      'lent',   'violet', false, ['2024-02-14', '2025-03-05', '2026-02-18']], // Ash Wednesday
   ['laetare',        'lent',   'rose',   true,  ['2024-03-10', '2025-03-30', '2026-03-15']],
   ['resurrexi',      'easter', 'white',  true,  ['2024-03-31', '2025-04-20', '2026-04-05']], // Easter
-  ['viri-galilaei',  'easter', 'white',  false, ['2024-05-09', '2025-05-29', '2026-05-14']], // Ascension
   ['spiritus-domini', 'easter', 'red',   true,  ['2024-05-19', '2025-06-08', '2026-05-24']], // Pentecost
   ['ad-te-levavi',   'advent', 'violet', true,  ['2024-12-01', '2025-11-30', '2026-11-29']], // Advent I
   ['gaudete',        'advent', 'rose',   true,  ['2024-12-15', '2025-12-14', '2026-12-13']],
@@ -48,6 +47,29 @@ for (const [dayKey, season, color, isSunday, dates] of sharedDays) {
       checkDay(calendar, date, { dayKey, season, color, isSunday });
     }
   }
+}
+
+// Ascension: Thursday (Easter + 39) in 1962; the Seventh Sunday of Easter
+// (Easter + 42) in the modern calendar, as in most dioceses of the United States.
+for (const date of ['2024-05-09', '2025-05-29', '2026-05-14']) {
+  checkDay('1962', date, { dayKey: 'viri-galilaei', season: 'easter', color: 'white', isSunday: false });
+  assert.notEqual(calendars.modern(date).dayKey, 'viri-galilaei', `modern ${date} is not the Ascension`);
+}
+for (const date of ['2024-05-12', '2025-06-01', '2026-05-17']) {
+  checkDay('modern', date, { dayKey: 'viri-galilaei', season: 'easter', color: 'white', isSunday: true });
+}
+
+// Epiphany: January 6 in 1962; the Sunday from January 2 to 8 in the modern calendar.
+for (const date of ['2024-01-06', '2025-01-06', '2026-01-06']) {
+  checkDay('1962', date, { dayKey: 'ecce-advenit', color: 'white' });
+  assert.notEqual(calendars.modern(date).dayKey, 'ecce-advenit', `modern ${date} is not the Epiphany`);
+}
+for (const date of ['2024-01-07', '2025-01-05', '2026-01-04']) {
+  checkDay('modern', date, { dayKey: 'ecce-advenit', season: 'christmas', color: 'white', isSunday: true });
+}
+// The Baptism of the Lord is the next Sunday, or the Monday after a January 7 Epiphany.
+for (const date of ['2024-01-08', '2025-01-12', '2026-01-11']) {
+  checkDay('modern', date, { dayKey: 'baptism-lord', color: 'white' });
 }
 
 // A, B, and C select different propers in the modern calendar.

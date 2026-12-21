@@ -252,6 +252,41 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
 }
 .usage-badge-1962 { border-color: var(--cream-edge); color: var(--cream-edge); opacity: 0.85; }
 
+/* ---- Compare calendars ---- */
+.chant-compare { width: 100%; max-width: 600px; text-align: center; }
+.compare-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 0.92rem;
+}
+.compare-control input {
+  font: inherit;
+  min-height: 44px;
+  padding: 4px 10px;
+  color: var(--text);
+  color-scheme: dark;
+  background: var(--ground-dark);
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+}
+.compare-control input:invalid { border-style: dashed; }
+.compare-status { margin: 0 0 10px; font-size: 0.92rem; }
+/* The Introit sits on its own line under the calendar and day. */
+.chant-compare .usages-list { gap: 20px; }
+.chant-compare .usage-item { row-gap: 3px; }
+.chant-compare .usage-item::after { content: ""; order: 1; flex-basis: 100%; }
+.chant-compare .compare-introit { order: 2; }
+.chant-compare .related-chip { min-height: 32px; }
+.chant-compare .related-chip:active { background: rgba(214, 173, 96, 0.32); }
+.chant-compare :focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .chant-compare .related-chip, .chant-compare summary { min-height: 44px; }
+  .chant-compare summary { padding: 12px 0; }
+}
+
 /* ---- Related chants ("Other chants on this feast:") ---- */
 .chant-related { width: 100%; max-width: 600px; text-align: center; }
 .related-group {
@@ -279,7 +314,7 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
 
 /* ---- Commentary ("About this chant:") ---- */
 .chant-commentary { width: 100%; max-width: 600px; text-align: center; }
-.chant-commentary summary {
+.chant-commentary summary, .chant-compare summary {
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
@@ -287,7 +322,7 @@ button.primary:disabled { opacity: 0.5; cursor: default; }
   opacity: 0.85;
   padding: 4px 0;
 }
-.chant-commentary summary:hover { opacity: 1; }
+.chant-commentary summary:hover, .chant-compare summary:hover { opacity: 1; }
 .chant-commentary-text { margin: 10px 0 0; font-size: 0.92rem; line-height: 1.5; opacity: 0.9; }
 .chant-commentary-source { margin: 8px 0 0; font-size: 0.78rem; font-style: italic; opacity: 0.65; }
 

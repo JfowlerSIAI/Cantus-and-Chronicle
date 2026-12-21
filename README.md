@@ -17,6 +17,8 @@ and no scoring: read it, hear it, and follow where it belongs.
   history.
 - **Used in the liturgy on** shows where the chant occurs in the modern or 1962
   calendar.
+- **Compare calendars** shows, for an Introit, which day and Introit the modern and 1962
+  calendars give for a date you choose.
 - **Other chants on this feast** follows the other parts of the same Mass.
 - **🎲 Another chant** chooses another entry; browser Back and shareable
   `?chant=` links return to a chant you have already visited.
@@ -45,6 +47,9 @@ an MIT-licensed open-source library; its license notice is included in
 Run `node tests/model-tests.cjs` from the repository root to check date resolution
 in `calendar.js` and `calendar-1962.js` against published dates. The tests use only
 Node.js built-ins.
+
+Run `node tests/compare-tests.cjs` to check the Compare calendars section, including
+that changing the date leaves the chant, playback and browser history alone.
 
 ## Playback tests
 

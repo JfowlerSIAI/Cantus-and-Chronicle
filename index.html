@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Explore the sung chants of the Mass — a random Gregorian chant in square-note notation with playback, Latin, and English translation." />
   <title>Cantus &amp; Chronicle</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <main class="console">
@@ -61,6 +61,18 @@
 
     <section class="chant-usages" id="chant-usages"></section>
 
+    <section class="chant-compare" id="chant-compare" hidden>
+      <details>
+        <summary>Compare calendars</summary>
+        <p class="compare-control">
+          <label for="compare-date">Date</label>
+          <input type="date" id="compare-date" min="1970-01-01" max="2099-12-31" required />
+        </p>
+        <p class="compare-status" id="compare-status" role="status"></p>
+        <ul class="usages-list" id="compare-rows"></ul>
+      </details>
+    </section>
+
     <section class="chant-related" id="chant-related"></section>
 
     <section class="chant-commentary" id="chant-commentary-section" hidden>
@@ -91,8 +103,10 @@
   <script src="data/common-introits.js?v=2"></script>
   <script src="data/common-propers.js?v=2"></script>
   <script src="data/chant-index.js?v=2"></script>
+  <script src="calendar.js?v=2"></script>
+  <script src="calendar-1962.js?v=2"></script>
   <script src="chant-render.js?v=2"></script>
   <script src="playback.js?v=2"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
