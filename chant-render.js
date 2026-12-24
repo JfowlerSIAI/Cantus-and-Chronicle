@@ -184,13 +184,13 @@
   // keep the bar + new clef ("(::c4)"). Without this, St. Fabian & Sebastian's
   // "Gloriosus Deus" Gradual (and a couple of 1962 chants) render as an empty staff.
   //
-  // A note-shape "optional height" print-engraving hint with a millimeter offset —
-  // "[oh:h+2.87mm]" — hits the same `new Custod` crash for an unrelated reason:
-  // Exsurge's tokenizer treats any token whose 2nd character is "+" as a custos
-  // marker, and the "+2.87mm" inside the bracket qualifies. This bracket is a pure
-  // print-kerning hint (it never encodes a pitch), so it's safe to drop outright —
-  // unlike the custos above, there's no "keep the rest" step needed. Without this,
-  // Lent 3's "Exsurge Domine" Gradual (both calendars) fails to render at all.
+  // Square brackets inside a note group are print-engraving hints -- "[oh:h]",
+  // "[ll:1]", "[uh:l]", "[ub:0;6mm]" -- and never encode a pitch. Exsurge doesn't
+  // know them: its tokenizer reads any a-m letter inside as a note, so "e_[oh:h]c"
+  // drew and sang an extra h. The offset form "[oh:h+2.87mm]" also hit the
+  // `new Custod` crash above, which kept Lent 3's "Exsurge Domine" Gradual from
+  // rendering at all. Drop them all, but only inside (...), not in the sung text.
+  //
   // A liquescent "~" on an UPPERCASE (descending) note -- "F~", "E~" -- leaves
   // that note's bounds entirely NaN (x, y, width AND height), unlike the
   // height-only NaN repairNotationBounds handles above, so there's nothing
@@ -212,7 +212,9 @@
   // audio bounce and the highlight's group/note indices are untouched.
   function sanitizeGabc(gabc) {
     return gabc.replace(/[a-m]\+(?=::)/g, "")
-      .replace(/\[oh:[^\]]*\+[^\]]*\]/g, "")
+      .replace(/\([^)]*\)/g, function (notes) {
+        return notes.replace(/\[[^\]]*\]/g, "");
+      })
       .replace(/([A-M]'?)~/g, "$1");
   }
 
